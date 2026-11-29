@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --background: #0c1220;
+  --surface: #161f31;
+  --border: #2c3b50;
+  --text: #f3f6fb;
+  --secondary: #b5c2d6;
+  --mint: #a7f1d6;
+  --blue: #b5d9ff;
+  --red: #ff7a85;
+  --green: #80e2ae;
+  --peach: #ffbda6;
+  background: var(--background);
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--background); }
+button, input { font: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; touch-action: manipulation; border: 0; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+button:active { filter: brightness(.88); }
+.app {
+  width: min(100%, 500px);
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+h1 { font-size: clamp(19px, 5.8vw, 28px); letter-spacing: -.04em; font-weight: 650; margin: 0; }
+.install-button { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; background: transparent; color: var(--secondary); border-radius: 12px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); margin-bottom: 16px; }
+.tab { min-height: 44px; border-radius: 12px; padding: 10px 6px; background: transparent; color: var(--secondary); font-size: 15px; font-weight: 600; }
+.tab[aria-selected="true"] { color: #0d2b23; background: var(--mint); }
+.card { padding: 18px; margin: 0 0 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 21px; }
+h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.025em; }
+.number-row { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); gap: 4px; align-items: end; margin-top: 14px; }
+label { display: block; min-width: 0; color: var(--secondary); font-size: 13px; font-weight: 500; }
+input { width: 100%; min-width: 0; padding: 12px; margin-top: 7px; border: 1px solid var(--border); border-radius: 13px; background: var(--background); color: var(--text); min-height: 49px; font-size: 19px; font-variant-numeric: tabular-nums; appearance: none; }
+input::placeholder { color: var(--secondary); opacity: 1; }
+input:focus { border-color: var(--mint); outline: 0; }
+.separator { display: grid; place-items: center; height: 49px; color: var(--secondary); font-size: 15px; }
+.value { display: block; margin-top: 12px; min-height: 44px; font-size: clamp(24px, 8vw, 38px); line-height: 1.2; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.increase { color: var(--red); }
+.decrease { color: var(--green); }
+.efficiency { color: var(--blue); }
+.neutral { color: var(--secondary); }
+.error { color: var(--peach); }
+.detail { margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: var(--secondary); }
+.detail.error { color: var(--peach); }
+.speak-button { width: 100%; min-height: 54px; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 16px; background: var(--mint); color: #0d2b23; font-size: 18px; font-weight: 600; }
+.status { text-align: center; font-size: 13px; color: var(--secondary); margin: 10px 0 2px; line-height: 1.5; }
+.status.error { color: var(--peach); }
+.calculator-panel { display: flex; flex-direction: column; min-height: calc(100vh - 164px); min-height: calc(100svh - 164px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+.previous { min-height: 22px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--secondary); font-size: 15px; margin: 2px 0 0; }
+.display-scroll { overflow-x: auto; scrollbar-width: none; margin-top: 4px; padding: 10px 2px; min-height: 84px; display: flex; align-items: center; }
+.display-scroll::-webkit-scrollbar { display: none; }
+#calculator-display { margin-left: auto; white-space: nowrap; font-size: 44px; line-height: 1.25; font-weight: 500; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.calculator-error { color: var(--peach); margin: 0; text-align: right; font-size: 14px; line-height: 1.4; }
+.keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: auto; padding-top: 22px; }
+.keypad button { min-height: 48px; height: clamp(48px, 8svh, 64px); border-radius: 16px; background: var(--surface); font-size: 26px; padding: 0; font-weight: 500; }
+.keypad .operator { color: var(--mint); }
+.keypad .equals { grid-column: span 2; background: var(--mint); color: #0d2b23; }
+dialog { width: calc(100% - 32px); max-width: 440px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow: auto; padding: 22px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); color: var(--text); }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+dialog[data-fallback] { display: block; position: fixed; top: 10%; left: 50%; transform: translateX(-50%); margin: 0; z-index: 20; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .65); }
+dialog:not([open]) { display: none; }
+dialog p, dialog li { font-size: 15px; line-height: 1.6; }
+dialog ol { padding-left: 22px; }
+dialog li + li { margin-top: 8px; }
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dialog-heading h2 { font-size: 21px; }
+.close { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; background: transparent; color: var(--secondary); font-size: 28px; }
+.primary { background: var(--mint); color: #0d2b23; min-height: 50px; border-radius: 13px; width: 100%; font-size: 17px; font-weight: 600; margin-top: 16px; }
+.dialog-error { color: var(--peach); margin-bottom: 0; }
+.muted { color: var(--secondary); }
+@media (max-width: 350px) { .app { padding-left: 16px; padding-right: 16px; } .card { padding: 15px; } .number-row { grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr); } label { font-size: 12px; } }
+@media (max-height: 500px) and (orientation: landscape) { .calculator-panel { min-height: 430px; } }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .12s, filter .12s; } }

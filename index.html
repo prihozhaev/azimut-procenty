@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1220">
+  <meta name="description" content="Интенсивность, эффективность и обычный калькулятор. AZIMUT Проценты для телефона.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AZIMUT Проценты">
+  <title>AZIMUT Проценты</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/azimut.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>AZIMUT Проценты</h1>
+      <button class="install-button" id="install-button" type="button" aria-label="Добавить на экран Домой">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1h-2M12 15V2m0 0L8 6m4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab" id="percentages-tab" role="tab" aria-selected="true" aria-controls="percentages-panel" tabindex="0">Проценты</button>
+      <button class="tab" id="calculator-tab" role="tab" aria-selected="false" aria-controls="calculator-panel" tabindex="-1">Калькулятор</button>
+    </nav>
+
+    <main>
+      <section id="percentages-panel" role="tabpanel" aria-labelledby="percentages-tab">
+        <article class="card" aria-labelledby="intensity-heading">
+          <h2 id="intensity-heading">Интенсивность</h2>
+          <div class="number-row">
+            <label>Вчера<input id="yesterday" inputmode="numeric" type="text" pattern="[0-9]*" maxlength="9" placeholder="—" autocomplete="off" enterkeyhint="next"></label>
+            <span class="separator" aria-hidden="true">→</span>
+            <label>Сегодня<input id="today" inputmode="numeric" type="text" pattern="[0-9]*" maxlength="9" placeholder="—" autocomplete="off" enterkeyhint="done"></label>
+          </div>
+          <output class="value neutral" id="intensity-value" for="yesterday today" aria-live="polite">—</output>
+          <p class="detail" id="intensity-detail" hidden></p>
+        </article>
+
+        <article class="card" aria-labelledby="efficiency-heading">
+          <h2 id="efficiency-heading">Эффективность</h2>
+          <div class="number-row">
+            <label>Результативных<input id="successful" inputmode="numeric" type="text" pattern="[0-9]*" maxlength="9" placeholder="—" autocomplete="off" enterkeyhint="next"></label>
+            <span class="separator" aria-hidden="true">из</span>
+            <label>Всего<input id="total" inputmode="numeric" type="text" pattern="[0-9]*" maxlength="9" placeholder="—" autocomplete="off" enterkeyhint="done"></label>
+          </div>
+          <output class="value neutral" id="efficiency-value" for="successful total" aria-live="polite">—</output>
+          <p class="detail" id="efficiency-detail" hidden></p>
+        </article>
+
+        <button class="speak-button" id="speak-button" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm-6-4v1a6 6 0 0 0 12 0v-1M12 18v4m-3 0h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Говорить
+        </button>
+        <p class="status" id="status" aria-live="polite">«С 15 до 34» или «34 из 456»</p>
+      </section>
+
+      <section class="calculator-panel" id="calculator-panel" role="tabpanel" aria-labelledby="calculator-tab" hidden>
+        <p class="previous" id="calculator-previous"></p>
+        <div class="display-scroll" id="display-scroll"><output id="calculator-display" aria-live="polite">0</output></div>
+        <p class="calculator-error" id="calculator-error" role="status" hidden></p>
+        <div class="keypad" id="keypad">
+          <button class="operator" data-key="C" aria-label="Очистить">C</button>
+          <button class="operator" data-key="⌫" aria-label="Удалить последний символ">⌫</button>
+          <button class="operator" data-key="±" aria-label="Сменить знак числа">±</button>
+          <button class="operator" data-key="÷" aria-label="Разделить">÷</button>
+          <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+          <button class="operator" data-key="×" aria-label="Умножить">×</button>
+          <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+          <button class="operator" data-key="−" aria-label="Вычесть">−</button>
+          <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+          <button class="operator" data-key="+" aria-label="Прибавить">+</button>
+          <button data-key="0">0</button><button data-key="," aria-label="Десятичная запятая">,</button>
+          <button class="equals" data-key="=" aria-label="Равно">=</button>
+        </div>
+      </section>
+    </main>
+
+    <noscript><p class="status error">Для расчётов включи JavaScript в настройках Safari.</p></noscript>
+  </div>
+
+  <dialog id="voice-dialog" aria-labelledby="voice-heading">
+    <div class="dialog-heading"><h2 id="voice-heading">Продиктуй числа</h2><button class="close" data-close="voice-dialog" aria-label="Закрыть">×</button></div>
+    <p>Нажми микрофон на клавиатуре iPhone и скажи «с 15 до 34» или «34 из 456».</p>
+    <form id="voice-form">
+      <label for="phrase">Фраза</label>
+      <input id="phrase" name="phrase" type="text" maxlength="600" placeholder="С 15 до 34" autocomplete="off" enterkeyhint="done">
+      <p class="dialog-error" id="phrase-error" role="status" hidden></p>
+      <button class="primary" type="submit">Посчитать</button>
+    </form>
+  </dialog>
+
+  <dialog id="install-dialog" aria-labelledby="install-heading">
+    <div class="dialog-heading"><h2 id="install-heading">На экран «Домой»</h2><button class="close" data-close="install-dialog" aria-label="Закрыть">×</button></div>
+    <ol><li>Открой эту страницу в Safari.</li><li>В меню «Поделиться» выбери «На экран Домой».</li><li>Нажми «Добавить» и открой приложение через новый значок.</li></ol>
+    <p id="offline-status">Для первого запуска нужен интернет.</p>
+    <p class="muted">Введённые числа сохраняются на этом устройстве.</p>
+    <button class="primary" data-close="install-dialog">Понятно</button>
+  </dialog>
+</body>
+</html>
