@@ -1,8 +1,8 @@
 // Increment this version whenever the application assets change.
-const CACHE = 'azimut-procenty-1.0.2';
+const CACHE = 'azimut-procenty-1.0.3';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './engine.js', './voice.js',
-  './manifest.webmanifest', './icons/azimut.svg', './icons/apple-touch-icon.png',
-  './icons/icon-192.png', './icons/icon-512.png'];
+  './manifest.webmanifest', './icons/azimut-v2-64.png', './icons/azimut-v2-180.png',
+  './icons/azimut-v2-192.png', './icons/azimut-v2-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
